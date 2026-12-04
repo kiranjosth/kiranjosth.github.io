@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光头探花 | 城市美食探店与人物纪录品牌</title>
+<meta name="description" content="光头探花是一个以城市美食探店与人物纪录为核心的品牌，用镜头讲述街巷里的手艺人与烟火故事，带你发现值得专程一去的餐馆与食客。">
+<meta name="keywords" content="光头探花,美食探店,城市美食,人物纪录,街头小吃,烟火气,探店视频">
+<meta name="theme-color" content="#0f3d3e">
+<style>
+:root{
+  --brand:#0f3d3e;
+  --brand-2:#16695f;
+  --accent:#e0a44a;
+  --accent-soft:#f6e3c3;
+  --ink:#17211f;
+  --muted:#5b6b68;
+  --bg:#f4f7f5;
+  --card:#ffffff;
+  --line:#dbe5e1;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,61,62,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:.02em}
+h2{font-size:clamp(1.45rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.1rem,1.8vw,1.32rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 顶部导航 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,245,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);letter-spacing:.04em;font-size:1.12rem}
+.brand-mark{
+  width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,var(--accent) 0 32%,var(--brand) 33% 100%);
+  display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:700;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+}
+nav.main-nav{margin-left:auto}
+nav.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:999px;
+  color:var(--ink);font-size:.95rem;font-weight:600;transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--brand);color:#fff;text-decoration:none;outline:none}
+.nav-toggle{
+  display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(15,61,62,.95) 0%,rgba(15,61,62,.78) 46%,rgba(224,164,74,.42) 100%),
+    url("https://images.unsplash.com/photo-1552914953-9e5b9a7c0b8a?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  color:#fff;
+  padding:clamp(3rem,8vw,6.5rem) 0 clamp(3rem,7vw,5.5rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.35rem .9rem;border-radius:999px;font-size:.85rem;letter-spacing:.12em;
+  margin-bottom:1rem;color:var(--accent-soft);
+}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.16rem);color:#e7f0ee;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#2a1c05}
+.btn-primary:hover{background:#eeb55f;transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,164,74,.35);text-decoration:none;color:#2a1c05}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1.05rem;margin-bottom:.6rem}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.hero-card li{display:flex;gap:.6rem;font-size:.92rem;color:#eaf2f0}
+.hero-card li b{color:var(--accent);min-width:3.2em;display:inline-block;font-variant-numeric:tabular-nums}
+
+/* 通用 section */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:46em;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.section-head .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--brand-2);font-weight:700;margin-bottom:.5rem}
+.section-head p{color:var(--muted)}
+
+/* 数据条 */
+.stats{background:var(--brand);color:#fff;padding:2rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats-grid b{display:block;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--accent);font-variant-numeric:tabular-nums}
+.stats-grid span{font-size:.9rem;color:#cfe0dc}
+
+/* 关于 */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.about-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.about-figure:hover img{transform:scale(1.04)}
+.about-text h2{margin-top:0}
+.pill-list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.pill-list li{background:var(--accent-soft);color:#5b3d0e;padding:.34rem .9rem;border-radius:999px;font-size:.86rem;font-weight:600}
+
+/* 探店卡片 + 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem .4rem .25rem 1rem}
+.search-box input{border:none;outline:none;background:transparent;font-size:.9rem;padding:.4rem 0;width:clamp(8rem,22vw,13rem);color:var(--ink)}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.search-box button:hover{background:var(--brand-2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bcd3cc}
+.card figure{margin:0;overflow:hidden;position:relative}
+.card img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card .tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(15,61,62,.88);color:#fff;
+  font-size:.75rem;padding:.22rem .7rem;border-radius:999px;letter-spacing:.06em;
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.35rem}
+.card-body p{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.card-meta{margin-top:auto;display:flex;align-items:center;gap:.9rem;font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.8rem}
+.card-meta .like-btn,.card-meta .fav-btn{
+  border:none;background:transparent;cursor:pointer;font:inherit;color:var(--muted);
+  display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .2rem;border-radius:6px;transition:color .18s;
+}
+.card-meta .like-btn:hover,.card-meta .fav-btn:hover{color:var(--brand-2)}
+.like-btn.liked{color:#c0472d;font-weight:700}
+.fav-btn.faved{color:var(--accent);font-weight:700}
+.card-meta .spacer{margin-left:auto;font-weight:700;color:var(--brand-2)}
+.empty-tip{display:none;padding:2rem 1rem;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 人物纪录 */
+.people{background:#eaf1ee}
+.people-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.5vw,1.6rem)}
+.person{
+  background:var(--card);border-radius:var(--radius);padding:1.3rem;
+  border:1px solid var(--line);display:flex;gap:1.1rem;align-items:flex-start;
+  transition:transform .2s,box-shadow .2s;
+}
+.person:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.person .avatar{
+  flex:0 0 72px;width:72px;height:72px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--accent-soft);
+}
+.person .avatar img{width:100%;height:100%;object-fit:cover}
+.person h3{margin-bottom:.2rem;font-size:1.06rem}
+.person .role{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.06em;margin-bottom:.45rem}
+.person p{font-size:.9rem;color:var(--muted);margin:0}
+.person .more{
+  display:inline-block;margin-top:.55rem;font-size:.85rem;font-weight:700;color:var(--brand-2);
+  background:none;border:none;padding:0;cursor:pointer;font-family:inherit;
+}
+.person .more:hover{text-decoration:underline}
+
+/* 方法 */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem)}
+.method{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem;
+}
+.method .num{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:var(--brand);color:var(--accent);font-weight:800;margin-bottom:.9rem;
+}
+.method h3{font-size:1.05rem}
+.method p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* 文章/资讯 */
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.4rem,3vw,2.4rem)}
+.lead-post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+}
+.lead-post img{aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.lead-post:hover img{transform:scale(1.03)}
+.lead-post .inner{padding:1.3rem 1.4rem 1.6rem}
+.lead-post .date{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.post-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.post-list article{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;
+  transition:border-color .2s,transform .2s;
+}
+.post-list article:hover{border-color:#bcd3cc;transform:translateX(4px)}
+.post-list h3{font-size:.98rem;margin-bottom:.25rem}
+.post-list p{font-size:.86rem;color:var(--muted);margin:0}
+.post-list .date{font-size:.76rem;color:var(--accent);font-weight:700;letter-spacing:.05em}
+
+/* FAQ */
+.faq{max-width:52em;margin-inline:auto}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;font:inherit;
+  font-weight:700;padding:1rem 1.15rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand-2)}
+.faq-q .icon{flex:0 0 auto;transition:transform .25s;color:var(--brand-2);font-weight:800}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem}
+.faq-a p{padding:0 1.15rem 1.1rem;margin:0}
+
+/* CTA */
+.cta{
+  background:linear-gradient(120deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:center;
+}
+.cta h2{color:#fff;margin-bottom:.4rem}
+.cta p{color:#d8e7e3;margin:0}
+.cta form{display:flex;gap:.55rem;flex-wrap:wrap}
+.cta input[type=email]{
+  flex:1 1 12rem;padding:.72rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.92rem;outline:none;
+}
+.cta input[type=email]::placeholder{color:#c3d8d3}
+.cta input[type=email]:focus{border-color:var(--accent);background:rgba(255,255,255,.2)}
+.cta .btn-primary{flex:0 0 auto}
+.cta .form-tip{width:100%;font-size:.83rem;color:var(--accent-soft);min-height:1.2em;margin:.2rem 0 0}
+
+/* 页脚 */
+footer.site{background:#0b2d2e;color:#c6d7d3;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h3{color:#fff;font-size:.98rem;letter-spacing:.05em}
+footer.site a{color:#a9c4be;font-size:.9rem}
+footer.site a:hover{color:var(--accent)}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.foot-brand p{font-size:.88rem;color:#9fb8b3;max-width:26em}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8fa9a4}
+
+/* 弹窗 & toast */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,26,26,.6);display:none;place-items:center;z-index:100;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--card);border-radius:18px;max-width:440px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-top:0}
+.modal p{color:var(--muted);font-size:.93rem}
+.modal .close-row{text-align:right;margin-top:1rem}
+.modal .btn-close{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:.55rem 1.3rem;font:inherit;font-weight:700;cursor:pointer}
+.modal .btn-close:hover{background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .28s;z-index:200;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:48px;height:48px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .25s;z-index:90;
+  box-shadow:0 8px 22px rgba(15,61,62,.35);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .method-grid{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;top:100%;left:0;right:0;background:var(--card);
+    border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(15,61,62,.14);
+    display:none;padding:.6rem 1.2rem 1.1rem;
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:.15rem}
+  nav.main-nav a{padding:.7rem .6rem;border-radius:10px}
+  .nav-toggle{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .cards{grid-template-columns:1fr}
+  .people-grid{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .person{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .hero-actions .btn{width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  .card-meta{flex-wrap:wrap;gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="光头探花 品牌首页">
+      <span class="brand-mark" aria-hidden="true">探</span>
+      光头探花
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌故事</a></li>
+        <li><a href="#spots">探店地图</a></li>
+        <li><a href="#people">人物纪录</a></li>
+        <li><a href="#method">探访方法</a></li>
+        <li><a href="#journal">探花手记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">城市烟火 · 人物纪录</span>
+        <h1 id="heroTitle">光头探花</h1>
+        <p class="lead">光头探花是一支专注城市美食与街头手艺人纪录的探访团队。我们走进清晨的菜市、午后的老巷、深夜的排档，把一碗汤、一炉火、一位摊主的故事完整地留下来，也替每一位食客先走一遍路。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#spots">查看本期探店地图</a>
+          <a class="btn btn-ghost" href="#people">认识镜头里的人</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本期探访速览">
+        <h3>本期探访速览</h3>
+        <ul>
+          <li><b>街巷</b>本周走访 6 条老城街巷，记录 14 家小店</li>
+          <li><b>时长</b>已发布人物纪录 42 期，单期平均 9 分钟</li>
+          <li><b>标准</b>三访制：首访看味道，再访看手艺，终访看人</li>
+          <li><b>承诺</b>不收推广位，不剪虚假好评，差评照实说</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <div class="stats" role="region" aria-label="品牌数据">
+    <div class="wrap stats-grid">
+      <div><b>326</b><span>累计探访门店</span></div>
+      <div><b>42</b><span>人物纪录短片</span></div>
+      <div><b>18</b><span>合作城市街区</span></div>
+      <div><b>9.2万</b><span>同行食客订阅</span></div>
+    </div>
+  </div>
+
+  <!-- 品牌故事 -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">BRAND STORY</span>
+        <h2 id="aboutTitle">为什么叫光头探花</h2>
+        <p>名字来自主理人的一颗光头和一句玩笑话——探花不是功名，是愿意为一口好味道多走三条街的执拗。我们把这股执拗做成了品牌。</p>
+      </div>
+      <div class="about-grid">
+        <figure class="about-figure">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=70" alt="光头探花团队在夜市摊位前记录摊主制作小吃的场景" loading="lazy" width="1200" height="900">
+        </figure>
+        <div class="about-text">
+          <h3>先从一顿早饭开始</h3>
+          <p>2019 年，光头探花的第一条视频拍的是城西一间只卖三小时的豆浆铺。没有脚本，没有打光，只有一台手持相机和排队的人群。那条片子上线后，铺子门口多了一倍的年轻人，老板却说了句更让我们记到现在的话：别只拍我，也拍拍这条街。</p>
+          <p>此后光头探花的镜头就固定了两个方向：一是食物本身，从选料到火候，从刀工到收汁，讲清楚一碗东西为什么好吃；二是人，摊位背后的家庭、迁徙、坚持与妥协。我们相信城市的美食记忆不在榜单里，而在这些具体的人手上。</p>
+          <p>如今光头探花每期探访都遵循同一条路径：先自费吃三顿，再带着问题复访，最后坐下来和摊主聊两小时。能打动我们的才会上线，讲不清来历的宁可不拍。</p>
+          <ul class="pill-list">
+            <li>自费探店</li>
+            <li>三访制</li>
+            <li>街巷优先</li>
+            <li>手艺人纪录</li>
+            <li>差评如实</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 探店地图 -->
+  <section id="spots" aria-labelledby="spotsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FIELD MAP</span>
+        <h2 id="spotsTitle">本期探店地图</h2>
+        <p>按街区与品类筛选，看看光头探花最近走过的店。每个条目都标注了推荐理由和需要注意的地方，喜欢就点个赞，想再去就收藏。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="探店筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="早餐" type="button">早餐</button>
+        <button class="chip" data-filter="面食" type="button">面食</button>
+        <button class="chip" data-filter="烧烤" type="button">烧烤</button>
+        <button class="chip" data-filter="甜品" type="button">甜品</button>
+        <div class="search-box">
+          <label class="sr-only" for="spotSearch">搜索店铺或街区</label>
+          <input id="spotSearch" type="search" placeholder="搜索店铺 / 街区">
+          <button id="spotSearchBtn" type="button">搜索</button>
+        </div>
+      </div>
+
+      <div class="cards" id="spotCards">
+        <article class="card" data-cat="早餐" data-keywords="老陈豆浆 西关 豆浆 油条 早餐">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=70" alt="西关老陈豆浆铺的现磨豆浆与刚出锅的油条" loading="lazy" width="800" height="500">
+            <span class="tag">早餐</span>
+          </figure>
+          <div class="card-body">
+            <h3>老陈豆浆铺</h3>
+            <p>石磨现磨，豆香厚而不腥。招牌是咸豆浆配现炸油条，早上六点半出第一锅，九点前后基本卖完。店面只有四张桌，更多人是端着碗站门口吃。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">128</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">西关 · 6:30-9:30</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="面食" data-keywords="阿良 手打面 老城 云吞面 面食">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70" alt="老城街角阿良手打面店内的一碗云吞面" loading="lazy" width="800" height="500">
+            <span class="tag">面食</span>
+          </figure>
+          <div class="card-body">
+            <h3>阿良手打面</h3>
+            <p>竹升压面，一天只做两轮。汤底用大地鱼干和虾壳吊足五小时，鲜味收得很干净。老板阿良做了二十七年面，讲起压面的节奏比讲自己还清楚。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">204</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">老城 · 11:00-19:00</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="烧烤" data-keywords="炭火 烤串 夜市 南堤 烧烤">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70" alt="南堤夜市炭火烤串摊正在翻烤的肉串" loading="lazy" width="800" height="500">
+            <span class="tag">烧烤</span>
+          </figure>
+          <div class="card-body">
+            <h3>南堤无名烤摊</h3>
+            <p>没有招牌，只有一辆推车和一盏灯。肉串当天现穿，撒料只有盐、孜然和辣椒三样。九点后人最多，建议提前半小时到，不然要等四十分钟。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">176</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">南堤 · 20:00-01:00</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="甜品" data-keywords="糖水 双皮奶 骑楼 甜品">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=70" alt="骑楼下糖水铺的双皮奶与红豆沙甜品" loading="lazy" width="800" height="500">
+            <span class="tag">甜品</span>
+          </figure>
+          <div class="card-body">
+            <h3>骑楼糖水铺</h3>
+            <p>双皮奶用当天水牛奶，奶皮厚得起皱；红豆沙慢火熬到起沙。店里保留着老式吊扇和玻璃柜台，是光头探花心中最适合下午三点的角落。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">93</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">骑楼街 · 13:00-22:30</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="面食" data-keywords="锅气 炒面 城中村 面食">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=70" alt="城中村大排档里大火快炒的面条" loading="lazy" width="800" height="500">
+            <span class="tag">面食</span>
+          </figure>
+          <div class="card-body">
+            <h3>阿婶锅气炒面</h3>
+            <p>煤炉大锅，全程猛火，一份面四十秒出锅。焦边是灵魂，虾仁和豆芽是配角。阿婶说关键是锅要够热，油要够狠，人手要够快，缺一样都不对。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">311</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">城中村 · 17:00-23:00</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="早餐" data-keywords="肠粉 早市 东门 早餐">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=70" alt="东门早市肠粉摊现蒸的米浆肠粉" loading="lazy" width="800" height="500">
+            <span class="tag">早餐</span>
+          </figure>
+          <div class="card-body">
+            <h3>东门布拉肠</h3>
+            <p>米浆现磨，布拉薄得透光，酱油是自家调过三次的配方。摊子只在早市摆两小时，老板娘手脚极快，一份肠粉从下浆到装盘不到九十秒。</p>
+            <div class="card-meta">
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="like-count">152</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">收藏</button>
+              <span class="spacer">东门 · 6:00-8:30</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的店铺，换个关键词或品类试试。</p>
+    </div>
+  </section>
+
+  <!-- 人物纪录 -->
+  <section id="people" class="people" aria-labelledby="peopleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">PORTRAITS</span>
+        <h2 id="peopleTitle">致敬街头手艺人</h2>
+        <p>光头探花的人物纪录，不为流量，只为把他们的名字留在城市里。点击「了解这位摊主」可查看探花手记摘要。</p>
+      </div>
+      <div class="people-grid">
+        <article class="person">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=200&q=70" alt="手打面师傅阿良在案板前压面的侧脸" loading="lazy" width="200" height="200"></div>
+          <div>
+            <h3>阿良</h3>
+            <div class="role">竹升面 · 27 年</div>
+            <p>从学徒做到店主，压坏的竹竿堆了半间屋。他说面要好吃，只有一句：别偷工，别怕慢。</p>
+            <button class="more" type="button" data-person="阿良，竹升面师傅，街坊都叫他良叔。1975 年生，十六岁入行，压面的手法是跟老师傅一招一式磨出来的。他坚持每天凌晨四点开档准备，汤底从不用浓缩料。光头探花跟拍他七次，最好看的一段是他把压坏的竹竿一根根收起来，说这些是交过学费的证据。">了解这位摊主 →</button>
+          </div>
+        </article>
+
+        <article class="person">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=200&q=70" alt="糖水铺老板娘在柜台前盛双皮奶" loading="lazy" width="200" height="200"></div>
+          <div>
+            <h3>梁姨</h3>
+            <div class="role">糖水铺 · 19 年</div>
+            <p>守着一间骑楼小店，招牌双皮奶没换过配方。她说甜品不急，火候到了自然甜。</p>
+            <button class="more" type="button" data-person="梁姨，骑楼糖水铺主理人，1990 年开始跟着母亲学做糖水，2007 年接手店铺。她坚持每天只做固定数量的双皮奶，卖完就关火。光头探花的镜头里，她一边擦柜台一边说：来吃的多是老街坊，我不能让他们吃到不一样的味。">了解这位摊主 →</button>
+          </div>
+        </article>
+
+        <article class="person">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=200&q=70" alt="夜市烤串摊主在炭火前翻动肉串" loading="lazy" width="200" height="200"></div>
+          <div>
+            <h3>老周</h3>
+            <div class="role">炭火烤摊 · 14 年</div>
+            <p>一辆推车、一盏灯。他记得每位老客的口味，加辣还是少盐，从来不用问。</p>
+            <button class="more" type="button" data-person="老周，南堤夜市的烤串摊主，早年跑货运，后来在夜市支起推车。他的摊子没有名字，靠的是老客口耳相传。光头探花记录他的一晚：从傍晚六点串肉到凌晨收摊，中途没坐下过一次。他说做夜宵的人，自己的晚饭往往是最晚的那顿。">了解这位摊主 →</button>
+          </div>
+        </article>
+
+        <article class="person">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?auto=format&fit=crop&w=200&q=70" alt="肠粉摊老板娘在蒸炉前快速卷起肠粉" loading="lazy" width="200" height="200"></div>
+          <div>
+            <h3>英姐</h3>
+            <div class="role">布拉肠 · 11 年</div>
+            <p>早市两小时，动作快到看不清。她最骄傲的是那条被磨得发亮的铜盘。</p>
+            <button class="more" type="button" data-person="英姐，东门早市布拉肠摊主，原本在茶楼做点心，后来自己出来摆摊。她的布拉肠薄而不断，酱油用三种生抽加冰糖调和。光头探花拍她时，她正一边应付排队一边和熟客聊天，说这摊子养活了一家人，也认识了大半个东门。">了解这位摊主 →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 探访方法 -->
+  <section id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">OUR METHOD</span>
+        <h2 id="methodTitle">光头探花怎么探</h2>
+        <p>探店不是打卡，是反复验证。我们公开自己的方法，也接受每一位食客的检验。</p>
+      </div>
+      <div class="method-grid">
+        <div class="method">
+          <div class="num">01</div>
+          <h3>自费首访</h3>
+          <p>所有探访都由团队自费完成，不接受商家招待与推广位。首访只做一件事：以普通食客的身份完整吃一顿，记录味道、价格与出餐速度。</p>
+        </div>
+        <div class="method">
+          <div class="num">02</div>
+          <h3>问题复访</h3>
+          <p>第二次带着厨房问题回去：原料从哪来、火候怎么控、一天做多少份有上限。无法回答清楚的店，我们会上线一段说明，而不是替它圆场。</p>
+        </div>
+        <div class="method">
+          <div class="num">03</div>
+          <h3>人物终访</h3>
+          <p>第三次坐下来聊天，问手艺的来处与日后的打算。光头探花的人物纪录片就是在这个阶段拍成的，镜头对准的是人，不只是碗。</p>
+        </div>
+        <div class="method">
+          <div class="num">04</div>
+          <h3>坐标公开</h3>
+          <p>每家店都给出真实可到的街区与营业时段，注明排队情况与不适合的场合。我们更希望你去之前就知道会遇到什么。</p>
+        </div>
+        <div class="method">
+          <div class="num">05</div>
+          <h3>差评照实</h3>
+          <p>不好吃就说不好吃。汤淡、价高、卫生有隐患，都会写进手记。被商家投诉也不撤回，除非证据显示我们判断有误。</p>
+        </div>
+        <div class="method">
+          <div class="num">06</div>
+          <h3>长期回访</h3>
+          <p>名单里的店每年至少回访一次。手艺有没有退步、价格有没有变化、老摊主还做不做，光头探花都会更新记录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手记 -->
+  <section id="journal" aria-labelledby="journalTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">JOURNAL</span>
+        <h2 id="journalTitle">探花手记</h2>
+        <p>街巷里的近况、手艺人的新动向、食客关心的小问题，都在这里。手记每两周更新一次。</p>
+      </div>
+      <div class="news-grid">
+        <article class="lead-post">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70" alt="老城街巷里亮着灯的临街小店与来往食客" loading="lazy" width="1200" height="675">
+          <div class="inner">
+            <div class="date">2026 年 12 月 · 街区观察</div>
+            <h3>老城三条街的早市，正在悄悄变年轻</h3>
+            <p>这两个月光头探花连续走访西关、东门与南堤三条老街，发现早市摊主的年龄结构开始变化：有从写字楼辞职接手家里肠粉摊的年轻人，也有把糖水铺重新装修却坚持不换配方的第二代。老味道没有消失，只是换了更利落的手脚。手记里记录了其中五家摊位的变与不变。</p>
+          </div>
+        </article>
+        <ul class="post-list">
+          <li>
+            <article>
+              <div class="date">2026.11.26</div>
+              <h3>为什么好面要压够三百下</h3>
+              <p>探访阿良手打面后，我们补拍了一段压面过程。竹升面的筋道不是靠添加剂，而是靠反复压延让面筋重新排列。</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <div class="date">2026.11.18</div>
+              <h3>夜市收摊之后，摊主们去哪儿吃</h3>
+              <p>南堤夜市收摊接近凌晨一点，老周和几位摊主会一起去街尾喝一碗热粥。这段没剪进正片，但值得单独讲。</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <div class="date">2026.11.05</div>
+              <h3>一份肠粉的九十秒，背后是十一年</h3>
+              <p>英姐的布拉肠从下浆到装盘不到九十秒。我们把镜头放慢四倍，才看清她手腕翻转的路线。</p>
+            </article>
+          </li>
+          <li>
+            <article>
+              <div class="date">2026.10.22</div>
+              <h3>探店笔记：价格不是唯一标准</h3>
+              <p>一家店卖得贵不一定是坏事，关键是它把钱花在了哪里。光头探花给出三条判断线索，供同行食客参考。</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-inline:auto;">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">常见问答</h2>
+        <p style="margin-inline:auto;">关于光头探花的探访标准、合作方式与内容使用，这里给出直接回答。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>光头探花的推荐可信吗？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>我们坚持自费三访，不收推广费，也不接受商家提供的免费餐食。所有推荐都会写清推荐理由和可能的缺点，比如排队久、座位少、某道菜不稳定。你可以对照手记和视频自行判断。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>店铺可以主动报名探店吗？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以。我们在页面底部提供联系入口，商家可提交店名、街区与主营品类。但报名不等于一定探访，光头探花会先以普通食客身份自费试吃，再决定是否进入复访名单。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>视频和手记可以转载吗？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>非商业转载欢迎，注明来源「光头探花」并保留原文链接即可。商业用途、二次剪辑或用于店铺宣传，需要事先取得书面授权，避免对摊主造成误解。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么有些店只写不拍？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>有的摊主不愿意出镜，有的店铺环境不适合拍摄。光头探花尊重当事人意愿，这种情况下只用手记文字记录味道与信息，不出视频，这也是我们与部分商家长期保持信任的原因。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>如何向光头探花提供线索？</span><span class="icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>欢迎推荐你身边的街巷小店与手艺人。请尽量提供街区、营业时段和一道你最想让我们试的菜。线索会进入候选池，团队按路线集中安排探访。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="ctaTitle">和光头探花一起，多走三条街</h2>
+          <p>订阅探花手记，每两周收到一份街巷近况、探店名单与手艺人故事。不推销，只留真话。</p>
+        </div>
+        <form id="subscribeForm" novalidate>
+          <label class="sr-only" for="emailInput">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="输入你的邮箱" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">订阅手记</button>
+          <p class="form-tip" id="formTip" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>光头探花</h3>
+        <p>城市美食与人物纪录品牌。用镜头和文字，把街巷里的手艺、烟火与人留在时间里。</p>
+        <p style="margin-top:.7rem;">
+          <button class="chip" id="copyLink" type="button" style="background:transparent;color:#a9c4be;border-color:rgba(255,255,255,.25);">复制本页链接</button>
+        </p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#spots">探店地图</a></li>
+          <li><a href="#people">人物纪录</a></li>
+          <li><a href="#method">探访方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#journal">探花手记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#spots">本期名单</a></li>
+          <li><a href="#people">手艺人档案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="#ctaTitle">订阅手记</a></li>
+          <li><button class="like-btn" id="reportBtn" type="button" style="background:none;border:none;color:#a9c4be;font:inherit;font-size:.9rem;cursor:pointer;padding:0;">线索与反馈</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 光头探花 · 城市美食与人物纪录</span>
+      <span>本站内容为品牌展示与街区观察记录</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+    <div class="close-row"><button class="btn-close" id="modalClose" type="button">知道了</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "光头探花",
+  "description": "光头探花是专注城市美食探店与街头手艺人纪录的品牌，坚持自费三访与差评如实。",
+  "url": "https://www.guangtou-tanhua.example.com/",
+  "slogan": "多走三条街，只为一碗真味道",
+  "foundingDate": "2019",
+  "knowsAbout": ["城市美食", "探店", "街头小吃", "人物纪录"],
+  "areaServed": "中国"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click', function(){
+      var open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      mainNav.classList.toggle('open', !open);
+      navToggle.setAttribute('aria-label', open ? '打开导航菜单' : '关闭导航菜单');
+    });
+    mainNav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        navToggle.setAttribute('aria-expanded','false');
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-label','打开导航菜单');
+      }
+    });
+  }
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞 / 收藏
+  document.querySelectorAll('.like-btn[aria-pressed]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var count = parseInt(countEl.textContent, 10) || 0;
+      if(pressed){
+        count = Math.max(0, count - 1);
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.firstChild.nodeValue = '♡ ';
+      }else{
+        count += 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.firstChild.nodeValue = '♥ ';
+        showToast('已为这家店点了个赞');
+      }
+      countEl.textContent = count;
+    });
+  });
+
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!faved));
+      btn.classList.toggle('faved', !faved);
+      btn.textContent = !faved ? '已收藏' : '收藏';
+      showToast(!faved ? '已收藏，可稍后在名单里回看' : '已取消收藏');
+    });
+  });
+
+  // 品类筛选 + 搜索
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#spotCards .card'));
+  var searchInput = document.getElementById('spotSearch');
+  var searchBtn = document.getElementById('spotSearchBtn');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var catOK = activeFilter === 'all' || cat === activeFilter;
+      var qOK = !q || kw.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var show = catOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(emptyTip) emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  if(searchBtn){ searchBtn.addEventListener('click', function(){ applyFilter(); if(searchInput && searchInput.value.trim()){ showToast('已按关键词筛选名单'); } }); }
+  if(searchInput){
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); } });
+  }
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var answer = item.querySelector('.faq-a');
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open', !expanded);
+      if(answer){
+        answer.style.maxHeight = expanded ? '0px' : (answer.scrollHeight + 20) + 'px';
+      }
+    });
+  });
+
+  // 作者信息 / 人物弹窗
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, text){
+    if(!mask) return;
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    mask.classList.add('show');
+    if(modalClose) modalClose.focus();
+  }
+  function closeModal(){
+    if(mask) mask.classList.remove('show');
+  }
+  if(modalClose) modalClose.addEventListener('click', closeModal);
+  if(mask) mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.querySelectorAll('.person .more').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.closest('.person').querySelector('h3').textContent;
+      openModal(name + ' · 探花手记', btn.getAttribute('data-person') || '暂无更多信息。');
+    });
+  });
+
+  // 反馈入口
+  var reportBtn = document.getElementById('reportBtn');
+  if(reportBtn){
+    reportBtn.addEventListener('click', function(){
+      openModal('线索与反馈', '有想推荐的街巷小店，或发现名单信息有误？请把店名、街区与营业时段记下来，通过订阅手记的回复邮件告诉我们，光头探花会安排实地复核。');
+    });
+  }
+
+  // 复制链接
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可分享给同行食客');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  }
+
+  // 订阅表单
+  var form = document.getElementById('subscribeForm');
+  var emailInput = document.getElementById('emailInput');
+  var formTip = document.getElementById('formTip');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = (emailInput.value || '').trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if(!ok){
+        formTip.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+        formTip.style.color = '#ffd9a8';
+        emailInput.focus();
+        return;
+      }
+      formTip.textContent = '订阅成功，下一期探花手记将发送到 ' + v + '。';
+      formTip.style.color = '#f6e3c3';
+      form.reset();
+    });
+  }
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 500){ toTop.classList.add('show'); }
+      else{ toTop.classList.remove('show'); }
+    }, {passive:true});
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+  </html>
